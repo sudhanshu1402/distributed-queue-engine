@@ -6,9 +6,11 @@
 
 </div>
 
-A Redis + BullMQ background job engine: priority-aware queuing, exponential-backoff retries, workers that scale independently of the API. The problem it solves: a slow password-reset email (the processor simulates 1.5s of I/O) holds the request open. Enqueue instead, return `202` immediately, let a worker send it.
+# Background jobs with Redis and BullMQ
 
-`src/worker/processor.ts` simulates the send (`setTimeout` plus a ~20% random failure) so retries and priority routing run end to end with no live SMTP provider. Swap `createEmailProcessor` for a real send and the plumbing is unchanged. **Redis is required to run this for real** (Docker, see [Run it](#run-it)); the proof on this page is the offline test suite below, not a live run.
+The API can acknowledge a password reset request while a worker handles delivery. Follow the job from the [producer](src/queue/producer.ts) to the [processor](src/worker/processor.ts) to see where priority and retries take effect.
+
+This reference implementation simulates email delivery and intermittent failures. You can observe retries without sending email.
 
 ## Architecture
 
