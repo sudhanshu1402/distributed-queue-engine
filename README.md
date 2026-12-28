@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/sudhanshu1402/distributed-queue-engine/main/assets/hero.svg" width="100%" alt="distributed-queue-engine as a metro map: API returns 202 at once, the job waits in Redis on {emails}:outbound, workers send it to SMTP off the request path, retrying at 5 s then 10 s, and after 3 attempts it lands in the failed set. Priority 1 password resets drain before priority 10." />
+<a href="https://sudhanshu1402.github.io/#demo/distributed-queue-engine"><picture><source media="(max-width: 600px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="distributed-queue-engine · When does a job give up? Try the interactive demo."></picture></a>
 
 [![CI](https://github.com/sudhanshu1402/distributed-queue-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/sudhanshu1402/distributed-queue-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
